@@ -42,6 +42,7 @@ export default function FourTabs() {
 
   return (
     <TabView
+      sidebarAdaptable
       navigationState={{ index, routes }}
       onIndexChange={setIndex}
       renderScene={renderScene}
