@@ -5,7 +5,8 @@
   "source": "./src/index.tsx",
   "main": "./lib/commonjs/index.js",
   "module": "./lib/module/index.js",
-  "types": "./lib/typescript/module/src/index.d.ts",
+  "types": "./lib/typescript/commonjs/src/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": {
@@ -15,16 +16,6 @@
       "require": {
         "types": "./lib/typescript/commonjs/src/index.d.ts",
         "default": "./lib/commonjs/index.js"
-      }
-    },
-    "./react-navigation": {
-      "import": {
-        "types": "./lib/typescript/module/src/react-navigation/index.d.ts",
-        "default": "./lib/module/react-navigation/index.js"
-      },
-      "require": {
-        "types": "./lib/typescript/commonjs/src/react-navigation/index.d.ts",
-        "default": "./lib/commonjs/react-navigation/index.js"
       }
     },
     "./package.json": "./package.json",
@@ -78,18 +69,11 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^17.0.2",
-    "@evilmartians/lefthook": "^1.5.0",
     "@expo/config-plugins": "^7.0.0 || ^8.0.0",
     "@react-native/babel-preset": "0.76.2",
     "@react-native/eslint-config": "0.76.2",
-    "@react-navigation/native": "^6.1.18",
-    "@types/color": "^3.0.6",
     "@types/jest": "^29.5.5",
     "@types/react": "^18.2.44",
-    "commitlint": "^17.0.2",
-    "del-cli": "^5.1.0",
-    "jest": "^29.7.0",
     "react": "18.3.1",
     "react-native": "0.75.4",
     "react-native-builder-bob": "^0.30.2",
@@ -97,27 +81,8 @@
     "typescript": "^5.2.2"
   },
   "peerDependencies": {
-    "@react-navigation/native": ">=6",
     "react": "*",
     "react-native": "*"
-  },
-  "peerDependenciesMeta": {
-    "@react-navigation/native": {
-      "optional": true
-    }
-  },
-  "packageManager": "yarn@3.6.1",
-  "jest": {
-    "preset": "react-native",
-    "modulePathIgnorePatterns": [
-      "<rootDir>/example/node_modules",
-      "<rootDir>/lib/"
-    ]
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
   },
   "release-it": {
     "git": {
@@ -163,7 +128,6 @@
     "version": "0.41.2"
   },
   "dependencies": {
-    "color": "^4.2.3",
     "sf-symbols-typescript": "^2.0.0",
     "use-latest-callback": "^0.2.1"
   },
